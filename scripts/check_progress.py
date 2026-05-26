@@ -1,0 +1,11 @@
+import mysql.connector
+conn = mysql.connector.connect(host='127.0.0.1', port=43306, user='root', password='root123', database='mall_product')
+cur = conn.cursor()
+cur.execute('SELECT COUNT(*) FROM pms_spu')
+print(f'总SPU: {cur.fetchone()[0]}')
+cur.execute("SELECT COUNT(*) FROM pms_spu WHERE main_image NOT LIKE 'http%' AND main_image IS NOT NULL")
+print(f'本地图片SPU: {cur.fetchone()[0]}')
+cur.execute("SELECT COUNT(*) FROM pms_spu WHERE main_image IS NULL OR main_image LIKE 'http%'")
+print(f'待下载图片SPU: {cur.fetchone()[0]}')
+cur.close()
+conn.close()

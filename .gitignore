@@ -1,0 +1,57 @@
+# ==================== Java ====================
+*.class
+*.jar
+*.war
+*.ear
+*.log
+hs_err_pid*
+
+# ==================== Maven ====================
+target/
+!.mvn/wrapper/maven-wrapper.jar
+pom.xml.versionsBackup
+
+# ==================== IDE ====================
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.project
+.classpath
+.settings/
+*.swp
+*.swo
+*~
+
+# ==================== Spring Boot ====================
+application-local.yml
+application-local.yaml
+
+# ==================== OS ====================
+.DS_Store
+Thumbs.db
+
+# ==================== Docker ====================
+docker/volumes/
+docker/data/
+
+# ==================== Node / Vue ====================
+node_modules/
+dist/
+.npm/
+.env.local
+.env.*.local
+
+# ==================== Python ====================
+__pycache__/
+*.py[cod]
+scripts/__pycache__/
+
+# ==================== Generated Data ====================
+scripts/*.json
+
+# ==================== Docker Logs ====================
+docker/canal/logs/
+docker/nacos/logs/
+docker/seata/logs/

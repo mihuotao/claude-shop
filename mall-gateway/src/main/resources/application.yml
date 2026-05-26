@@ -1,0 +1,147 @@
+server:
+  port: 8080
+
+spring:
+  main:
+    web-application-type: reactive
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+      - com.baomidou.mybatisplus.autoconfigure.MybatisPlusAutoConfiguration
+  application:
+    name: mall-gateway
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8948
+        namespace: dev
+        group: DEFAULT_GROUP
+      config:
+        server-addr: localhost:8948
+        namespace: dev
+        group: DEFAULT_GROUP
+        file-extension: yaml
+        import-check:
+          enabled: false
+        shared-configs:
+          - data-id: common-config.yaml
+            group: DEFAULT_GROUP
+            refresh: true
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        - id: mall-auth
+          uri: lb://mall-auth
+          predicates:
+            - Path=/api/auth/**
+          filters:
+            - StripPrefix=1
+        - id: mall-user
+          uri: lb://mall-user
+          predicates:
+            - Path=/api/user/**
+          filters:
+            - StripPrefix=1
+        - id: mall-admin-user
+          uri: lb://mall-user
+          predicates:
+            - Path=/api/admin/user/**
+          filters:
+            - StripPrefix=1
+        - id: mall-product
+          uri: lb://mall-product
+          predicates:
+            - Path=/api/product/**
+          filters:
+            - StripPrefix=1
+        - id: mall-inventory
+          uri: lb://mall-inventory
+          predicates:
+            - Path=/api/inventory/**
+          filters:
+            - StripPrefix=1
+        - id: mall-admin-inventory
+          uri: lb://mall-inventory
+          predicates:
+            - Path=/api/admin/inventory/**
+          filters:
+            - StripPrefix=1
+        - id: mall-order
+          uri: lb://mall-order
+          predicates:
+            - Path=/api/order/**
+          filters:
+            - StripPrefix=1
+        - id: mall-seckill
+          uri: lb://mall-seckill
+          predicates:
+            - Path=/api/seckill/**
+          filters:
+            - StripPrefix=1
+        - id: mall-admin-seckill
+          uri: lb://mall-seckill
+          predicates:
+            - Path=/api/admin/seckill/**
+          filters:
+            - StripPrefix=1
+        - id: mall-payment
+          uri: lb://mall-payment
+          predicates:
+            - Path=/api/payment/**
+          filters:
+            - StripPrefix=1
+        - id: mall-coupon
+          uri: lb://mall-coupon
+          predicates:
+            - Path=/api/coupon/**
+          filters:
+            - StripPrefix=1
+        - id: mall-admin-coupon
+          uri: lb://mall-coupon
+          predicates:
+            - Path=/api/admin/coupon/**
+          filters:
+            - StripPrefix=1
+        - id: mall-search
+          uri: lb://mall-search
+          predicates:
+            - Path=/api/search/**
+          filters:
+            - StripPrefix=1
+    sentinel:
+      transport:
+        dashboard: localhost:8858
+        port: 8719
+      datasource:
+        ds1:
+          nacos:
+            server-addr: localhost:8948
+            namespace: dev
+            data-id: mall-gateway-sentinel
+            group-id: DEFAULT_GROUP
+            data-type: json
+            rule-type: flow
+      scg:
+        fallback:
+          mode: response
+          response-status: 429
+          response-body: '{"code":429,"message":"请求过于频繁，请稍后再试"}'
+  data:
+    redis:
+      host: localhost
+      port: 6380
+      timeout: 3000ms
+  redis:
+    redisson:
+      config: |
+        singleServerConfig:
+          address: "redis://localhost:6380"
+          connectionPoolSize: 16
+          connectionMinimumIdleSize: 4
+
+logging:
+  level:
+    com.mall: info
